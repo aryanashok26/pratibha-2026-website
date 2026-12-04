@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bebas Neue", "Anton", sans-serif;
+  --font-sans: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #080808;
+  --color-charcoal: #111111;
+  --color-cyan-electric: #00e5ff;
+  --color-magenta-neon: #ff2d95;
+  --color-violet-subtle: #8b5cf6;
+  --color-pearl: #f5f5f5;
+}
+
+@layer base {
+  html {
+    background-color: #080808;
+    color: #f5f5f5;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #080808;
+    color: #f5f5f5;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: rgba(0, 229, 255, 0.28);
+    color: #00e5ff;
+  }
+}
+
+/* Custom thin dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080808;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #222222;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00e5ff;
+}
+
+/* Cinematic 35mm Film Grain Overlay */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.45'/%3E%3C/svg%3E");
+  animation: grainShift 0.8s steps(4) infinite;
+}
+
+@keyframes grainShift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-1.5%, 1%);
+  }
+  50% {
+    transform: translate(1%, -1.5%);
+  }
+  75% {
+    transform: translate(-1%, -1%);
+  }
+}
+
+/* Subtle CRT / Cinema Projector Scanlines */
+.scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(0, 0, 0, 0.28) 3px,
+    rgba(0, 0, 0, 0.28) 4px
+  );
+}
+
+.scanline-sweep {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 229, 255, 0.04) 50%,
+    transparent 100%
+  );
+  animation: scanSweep 9s linear infinite;
+}
+
+@keyframes scanSweep {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+/* Cinematic Spotlight Sweep */
+.spotlight-sweep {
+  background: conic-gradient(
+    from 165deg at 50% -10%,
+    transparent 0deg,
+    rgba(0, 229, 255, 0.09) 18deg,
+    rgba(245, 245, 245, 0.05) 26deg,
+    rgba(139, 92, 246, 0.07) 36deg,
+    transparent 54deg
+  );
+  animation: spotlightRotate 14s ease-in-out infinite alternate;
+}
+
+@keyframes spotlightRotate {
+  0% {
+    transform: rotate(-10deg) scale(1.05);
+  }
+  100% {
+    transform: rotate(10deg) scale(1.1);
+  }
+}
+
+/* 35mm Film Sprocket Strip */
+.film-sprockets {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 12px,
+    rgba(245, 245, 245, 0.14) 12px,
+    rgba(245, 245, 245, 0.14) 22px,
+    transparent 22px,
+    transparent 34px
+  );
+}
+
+.film-sprockets-horizontal {
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0px,
+    transparent 14px,
+    rgba(245, 245, 245, 0.14) 14px,
+    rgba(245, 245, 245, 0.14) 26px,
+    transparent 26px,
+    transparent 40px
+  );
+}
+
+/* Subtle Glitch Effect on Card Hover & Hero Accents */
+.glitch-hover {
+  position: relative;
+}
+
+.group:hover .glitch-hover,
+.glitch-active {
+  animation: glitchJitter 0.34s cubic-bezier(0.25, 0.46, 0.45, 0.94) 1;
+}
+
+@keyframes glitchJitter {
+  0% {
+    transform: translate(0);
+    text-shadow: none;
+  }
+  20% {
+    transform: translate(-2px, 1px);
+    text-shadow: 2px 0 #ff2d95, -2px 0 #00e5ff;
+  }
+  40% {
+    transform: translate(2px, -1px);
+    text-shadow: -2px 0 #ff2d95, 2px 0 #00e5ff;
+  }
+  60% {
+    transform: translate(-1px, 0);
+    text-shadow: 1px 0 #8b5cf6, -1px 0 #00e5ff;
+  }
+  80% {
+    transform: translate(1px, 1px);
+    text-shadow: -1px 0 #ff2d95, 1px 0 #00e5ff;
+  }
+  100% {
+    transform: translate(0);
+    text-shadow: none;
+  }
+}
+
+/* Respect reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .film-grain,
+  .scanline-sweep,
+  .spotlight-sweep,
+  .group:hover .glitch-hover,
+  .glitch-active {
+    animation: none !important;
+  }
+}
